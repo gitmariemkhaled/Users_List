@@ -1,0 +1,122 @@
+
+.container {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+
+.col-md-3 {
+  flex: 1 1 250px;
+  max-width: 300px;
+  display: flex;
+}
+
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  padding: 20px;
+  border-radius: 20px;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: 3px solid #e9ecef;
+}
+
+
+.card h5 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 8px 0 4px;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.card .text-muted {
+  color: #888 !important;
+  font-size: 0.85rem;
+}
+
+
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+
+.role-chip.admin {
+  background-color: #e74c3c;
+}
+
+.role-chip.user {
+  background-color: #27ae60;
+}
+
+.role-chip.moderator {
+  background-color: #f1c40f;
+  color: #333;
+}
+
+
+input.form-control {
+  border-radius: 30px;
+  padding: 10px 18px;
+  border: 1px solid #ced4da;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+input.form-control:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+
+.card:hover img {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}

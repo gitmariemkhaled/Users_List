@@ -1,0 +1,66 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4 fw-bold">Users List</h2>
+
+
+  <div class="d-flex justify-content-center mb-4">
+    <input
+      type="text"
+      class="form-control w-50 shadow-sm me-2"
+      [(ngModel)]="searchTerm"
+      placeholder="Search by email..."
+      (input)="filterUsers()"
+    />
+
+
+    <button
+      *ngIf="searchTerm"
+      class="btn btn-secondary"
+      (click)="resetSearch()"
+    >
+      Reset
+    </button>
+  </div>
+
+
+  <div class="row g-4 justify-content-center">
+    <div
+      class="col-md-3"
+      *ngFor="let user of filteredUsers"
+    >
+      <div class="card shadow-sm border-0 rounded-4 text-center p-3 h-100">
+        <img
+          [src]="user.image + '.svg'"
+          alt="{{ user.firstName }}"
+          class="img-fluid rounded-circle mb-3"
+          width="100"
+          height="100"
+        />
+
+        <h5 class="fw-semibold">{{ user.firstName }} {{ user.lastName }}</h5>
+        <p class="text-muted mb-1">{{ user.email }}</p>
+        <p class="small mb-1">{{ user.phone }}</p>
+        <p class="small text-secondary">{{ user.birthDate }}</p>
+
+
+        <span
+          class="role-chip"
+          [ngClass]="{
+            admin: user.role === 'admin',
+            user: user.role === 'user',
+            moderator: user.role === 'moderator'
+          }"
+        >
+          <i
+            class="fa-solid me-1"
+            [ngClass]="{
+              'fa-user-shield': user.role === 'admin',
+              'fa-user': user.role === 'user',
+              'fa-user-gear': user.role === 'moderator'
+            }"
+          ></i>
+          {{ user.role | titlecase }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
